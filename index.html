@@ -209,7 +209,7 @@ function people(it,n){var b=el('div'),w=el('div','hide'),u=unk(it,it.img?'Ник
   function rows(){opened[it.id]=1;w.textContent='';it.rows.forEach(function(r){var m=/^№ (\d+)$/.exec(r[1]),pc=m&&crops,d=el('div','row'+(pc?'':' n')),x=el('div'),t=area(r[0],'answer',true,r[1]),l=el('label','',m?r[1]+', кто это?':r[1]);l.htmlFor=t.id;if(data.test&&!m)l.appendChild(el('div','en',r[2]));
       if(pc){var g=el('img');g.alt=r[1];g.setAttribute('data-crop',it.img+'#'+m[1]);d.appendChild(g)}x.appendChild(l);x.appendChild(t);d.appendChild(x);w.appendChild(d)});if(crops)fill(it.img)}
   top();b.appendChild(host);n.push(b);if(it.img&&crops)b.insertBefore(el('p','s hide','Например: «Номер один, это…»'),host);n.push(list(it));
-  if(it.rows.some(function(r){return full(ans[r[0]])})||opened[it.id])rows();else w.appendChild(btn(it.img?'Написать имена':'Написать','',rows,'pen'));n.push(w);n.push(u);if(!it.img)n.push(more(it))}
+  if(it.rows.some(function(r){return full(ans[r[0]])})||opened[it.id])rows();else w.appendChild(btn(it.img?'Написать имена':'Написать','',function(){rows();var t=w.querySelector('textarea');if(t)t.focus()},'pen'));n.push(w);n.push(u);if(!it.img)n.push(more(it))}
 function doc(it,n){var id=it.id,l,no,b=el('div');n.push(list(it));shots(it,n);
   function set(s){return function(){var on=(ans[id]||{}).status===s;put(id,merge(id,{status:on?null:s}),true);draw();if(!on)auto()}}
   function draw(){var s=(ans[id]||{}).status;l.className='hide '+(s==='later'?'on':'quiet');no.className='hide '+(s==='no'?'on':'quiet')}
