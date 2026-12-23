@@ -263,7 +263,7 @@ function getPic(k){if(!photos[k])photos[k]=api('getPhoto',[KEY,k],60000).catch(f
 function pic(k,box,retry){box.textContent='Загружаю фото…';getPic(k).then(function(p){box.textContent='';box.classList.add('in');var g=el('img');g.alt='Семейная фотография';g.src='data:image/jpeg;base64,'+p.main;box.appendChild(g);fill(k)},function(){box.textContent='';if(retry)box.appendChild(btn('Фото не загрузилось. Попробовать ещё раз','c',function(){pic(k,box,true)}));else box.remove()})}
 function fill(k){var p=photos[k]&&photos[k].v;if(!p)return;[].forEach.call(main.querySelectorAll('[data-crop]'),function(g){var a=g.getAttribute('data-crop').split('#');if(a[0]===k&&p.crops[a[1]])g.src='data:image/jpeg;base64,'+p.crops[a[1]]})}
 
-// ---- Arthur's reading list (test links only) ----
+// ---- reading list (test links only) ----
 function review(){var n=[btn('Back','link',function(){go({p:'home'})}),el('h1','',data.kit==='dad'?'Dad: every question':'Mom: every question'),el('p','s','To change or drop one, send Claude its number.')];
   data.chapters.forEach(function(ch,c){n.push(el('h3','',(c+1)+'. '+ch.en+(ch.main?' (main)':'')));ch.items.forEach(function(it,i){var d=el('div','rv');d.appendChild(el('b','',(c+1)+'.'+(i+1)+'  '+(it.t==='doc'?'Photo or document: ':'')+it.en));
     if(it.he)d.appendChild(el('div','s',it.he));if(it.lines)d.appendChild(el('div','s',it.lines.map(function(l){return l[1]}).join('. ')));if(it.opts)d.appendChild(el('div','s','Choices: '+it.opts.map(function(o){return o[1]}).join(' / ')));if(it.rows&&!it.img)d.appendChild(el('div','s',it.rows.map(function(r){return r[2]}).join(' / ')));
