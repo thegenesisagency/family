@@ -113,7 +113,8 @@ function stat(){var s=el('div');s.id='st';s.setAttribute('role','status');return
 
 // ---- progress ----
 function ids(it){return [it.id].concat((it.rows||[]).map(function(r){return r[0]}))}
-function done(it){return ids(it).some(function(i){return full(ans[i])})||filesOf(it.id).some(function(f){return f.state!=='bad'})}
+function said(a){return full(a)&&(a.status!=='fix'||!!a.correction)}  // "Fix it" counts once something is written or recorded
+function done(it){return ids(it).some(function(i){return said(ans[i])})||filesOf(it.id).some(function(f){return f.state!=='bad'})}
 function doneIn(c){return data.chapters[c].items.filter(done).length}
 function whole(c){return doneIn(c)===data.chapters[c].items.length}
 function firstOpen(c){var a=data.chapters[c].items;for(var i=0;i<a.length;i++)if(!done(a[i]))return i;return -1}
