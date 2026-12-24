@@ -33,7 +33,7 @@ textarea.r{min-height:62px;margin:0}label{display:block;font-weight:650;margin:0
 .row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin:0 0 14px}.row img{width:96px;height:96px;border-radius:14px;display:block;background:var(--sand)}.row.n{grid-template-columns:1fr}
 .lines{background:var(--sand);border-radius:14px;padding:14px 18px;margin:0 0 16px;list-style:none}.lines li{padding:7px 0;border-top:1px solid #e2d9c8}.lines li:first-child{border:0}
 .tips{list-style:none;padding:0;margin:0 0 18px}.tips li{display:flex;gap:14px;align-items:flex-start;padding:7px 0}.tips svg{color:var(--green);margin-top:1px}
-.ch{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.ch b{display:block;font-weight:650}.ch span{font-size:18px;font-weight:400;color:var(--soft)}.ch.on span{color:#2b5a39}.ch .en{margin:0}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.ch b{display:block;font-weight:650}.ch span{font-size:18px;font-weight:400;color:var(--soft)}.ch.on span{color:#2b5a39}.ch .en{margin:0}.mine span{white-space:pre-line}
 .f{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--mint);border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:18.5px}.f.wait{background:#f1eee8}.f.bad{background:#fdeac4}
 .f img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}.f audio{width:100%;margin-top:6px;height:44px}.f .link{font-size:17px}
 .rec{background:#fbeae8;border:2px solid #b3261e;border-radius:18px;padding:18px;margin:0 0 14px;text-align:center}.rec b{font-size:40px;display:block;font-variant-numeric:tabular-nums;margin:2px 0 6px}
@@ -53,10 +53,17 @@ var KEY=(location.hash.replace(/^#/,'')||'').replace(/[^A-Za-z0-9]/g,''),LS='fam
 var data,ans={},files=[],dirty={},up=[],busy=false,sending=false,fails=0,upFails=0,timer=0,upTimer=0,avTimer=0,storage=true,view=null,photos={},rec=null,opened={},prepping=0;
 
 var IC={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/>',pic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.4"/>',ok:'<path d="M4 12.5l5.5 5.5L20 7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',people:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.4 3.4 0 0 1 0 6.4M17.5 14.4c2.3.7 3.5 2.700 3.5 5.600"/>',star:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',save:'<path d="M5 12.5l4.500 4.500L19 7.500"/>'};
+// ---- English, for the person who runs the project. Everyone else sees the page exactly as written, in Russian. ----
+var EN=/^\?en\b/.test(location.search),ED={"Удалить эту запись?":"Delete this recording?","Удалить это фото?":"Delete this photo?","Фото":"Photo","Удалить":"Delete","Готовлю фото…":"Preparing the photo…","Всё сохранено ✓":"Everything is saved ✓","Ответы сохраняются сами":"Answers save by themselves","Нет связи. Всё лежит на этом телефоне и отправится само, когда связь появится.":"No connection. Everything is kept on this device and will be sent when you are back online.","Нет связи. Пожалуйста, пока не закрывать страницу.":"No connection. Please keep this page open for now.","Сохраняю…":"Saving…","Дальше":"Next","Пропустить":"Skip","Готово":"Done","Отвечать можно голосом. Печатать не нужно.":"Answer by voice, no typing needed.","Или писать, по-русски или по-английски, как удобнее.":"Or type, in English or Russian.","Всё сохраняется само. Можно закрыть и потом открыть ту же ссылку.":"Everything saves by itself. Close it, come back with the same link, and change any answer whenever you like.","Все ответы на месте.":"All your answers are here.","Все ответы на месте. Можно продолжать.":"All your answers are here. Pick up where you left off.","Чтобы дети и внуки знали историю нашей семьи.":"What only you can add to the family history.","Продолжить":"Continue","Начать":"Start","Все вопросы пройдены. Огромное спасибо!":"You have been through every question.","Прислать фото или документ":"Add a photo, document or story","Главное":"Start with these","Когда будет время":"When you have time","Главное готово. Остальные вопросы по желанию, в любой день.":"The main questions are done. The rest can wait for any day.","На сегодня хватит":"Enough for today","Назад":"Back","Сфотографировать":"Take a photo","Нажать на то, что сейчас под рукой.":"Tap whatever you have at hand.","Прислать что угодно":"Add anything","Старое фото, документ, письмо или просто рассказ.":"An old photo, a document, a letter, or something you just remembered.","Рассказать голосом":"Answer by voice","Все разделы":"All sections","Есть ли дома?":"Do you have this?","Увеличить фото":"Make the photo bigger","Уменьшить фото":"Make the photo smaller","Записать ещё":"Record more","Ответить голосом":"Answer by voice","Рассказ":"Story","По-русски или по-английски":"English or Russian","Написать":"Type","Не знаю":"I don't know","Добавить фото":"Add a photo","Да, всё верно":"Yes, all correct","Исправить или добавить":"Correct or add something","Другой ответ или подробности":"Another answer, or details","Нажать на все знакомые.":"Tap every one you know.","Никого не знаю":"I don't know","Рассказать подробнее":"Say more","Например: «Номер один, это…»":"For example: \"Number two is...\"","Написать имена":"Type the names","Есть, сниму позже":"I have it, will do it later","Нет такого":"I don't have it","Рассказать об этом":"Say something about it","Выбрать из телефона":"Choose a file","Сделать ещё фото":"Take another photo","Этот файл не подошёл. Можно прислать фото или PDF.":"That file didn't work. Photos and PDFs are fine.","На этом телефоне запись не работает. Можно написать, или нажать микрофон на клавиатуре и говорить.":"Recording doesn't work in this browser. You can type, or use the microphone on your keyboard.","Телефон спросит про микрофон. Нужно нажать «Разрешить».":"Your browser will ask about the microphone. Tap \"Allow\".","Идёт запись. Можно говорить.":"Recording. Go ahead and talk.","Запись не получилась. Можно попробовать ещё раз.":"The recording didn't work. Please try again.","Телефон не разрешил микрофон. Можно написать, или нажать микрофон на клавиатуре и говорить.":"The microphone is blocked. You can type, or use the microphone on your keyboard.","Микрофон сейчас не отвечает. Можно написать, или закрыть браузер и открыть ссылку ещё раз.":"The microphone isn't responding. You can type, or close the browser and open the link again.","Загружаю фото…":"Loading the photo…","Семейная фотография":"Family photo","Фото не загрузилось. Попробовать ещё раз":"The photo didn't load. Try again","Ссылка неполная":"The link is incomplete","Нужно открыть ссылку из сообщения целиком.":"Open the whole link from the message.","Не получилось открыть":"The page didn't open","Похоже, нет интернета. Всё, что уже сохранено, не пропало.":"You seem to be offline. Everything already saved is safe.","Попробовать ещё раз":"Try again","Открываю вопросы…":"Opening your questions…"};
+var ER=[[/^Запись (\d+:\d\d), /,'Recording $1, '],[/^Фото, /,'Photo, '],[/^Документ, /,'Document, '],[/отправляю…$/,'sending…'],[/не получилось отправить$/,'could not be sent'],[/сохранено ✓$/,'saved ✓'],
+  [/^Отправляю, осталось: (\d+)\. Можно отвечать дальше\.$/,'Sending, $1 to go. You can keep answering.'],[/^Отвечено (\d+) из (\d+)$/,'$1 of $2 answered'],[/^1 вопрос, /,'1 question, '],[/^(\d+) вопрос\S*, /,'$1 questions, '],[/около (\d+) мин\S*$/,'about $1 min'],
+  [/^Сфотографировать позже: /,'To photograph later: '],[/^Вернуться к пропущенным: /,'Back to skipped ones: '],[/^Дальше: /,'Next: '],[/^Раздел «(.*)» пройден\.$/,'"$1" is done.'],[/^(\d+) из (\d+)/,'$1 of $2'],[/^№ (\d+), кто это\?$/,'No. $1: who is it?'],[/^№ (\d+)$/,'No. $1']];
+function T(x){if(!EN||typeof x!=='string')return x;if(Object.prototype.hasOwnProperty.call(ED,x))return ED[x];if(!/[А-Яа-я№]/.test(x))return x;return ER.reduce(function(s,r){return s.replace(r[0],r[1])},x)}
+function english(){EN=true;document.documentElement.lang='en';document.title='Family history'}
 function icon(n){var d=document.createElement('span');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';return d.firstChild}
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=T(x);return e}
 function btn(x,c,f,ic){var b=el('button',c);b.type='button';if(ic)b.appendChild(icon(ic));b.appendChild(el('span','',x));b.onclick=f;return b}
-function en(x){return data&&data.test&&x?el('p','en',x):null}
+function en(x){return data&&data.test&&!EN&&x?el('p','en',x):null}
 function plural(n,a,b,c){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>1&&m<5&&(h<12||h>14)?b:c)}
 function mmss(s){s=Math.round(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 
@@ -93,22 +100,22 @@ function pump(){clearTimeout(upTimer);if(busy||!up.length){status();return}busy=
   .then(function(){end('saved')},function(e){if(e&&e.server&&/bad file/.test(e.message))end('bad');else{busy=false;upFails++;status();upTimer=setTimeout(pump,Math.min(60000,3000*upFails))}});
   function end(s){busy=false;upFails=0;m.state=s;up.shift();dbDo('readwrite',function(st){return st.delete(m.fid)});drawFiles();status();pump()}}
 function filesOf(q){return files.filter(function(f){return f.qid===q})}
-function removeFile(m){if(!window.confirm(m.kind==='voice'?'Удалить эту запись?':'Удалить это фото?'))return;files=files.filter(function(f){return f!==m});
+function removeFile(m){if(!window.confirm(T(m.kind==='voice'?'Удалить эту запись?':'Удалить это фото?')))return;files=files.filter(function(f){return f!==m});
   if(m.state!=='saved'){up=up.filter(function(j){return j.m!==m});dbDo('readwrite',function(s){return s.delete(m.fid)})}
   api('removeFile',[KEY,m.fid]).catch(function(){});drawFiles();status();nav()}
 function drawFiles(){var box=document.getElementById('fl');if(!box)return;var q=box.getAttribute('data-q');box.textContent='';
   filesOf(q).forEach(function(m,i){var d=el('div','f'+(m.state==='wait'?' wait':m.state==='bad'?' bad':'')),mid=el('div'),x=m.state==='wait'?'отправляю…':m.state==='bad'?'не получилось отправить':'сохранено ✓';
-    if(m.kind==='voice')d.appendChild(icon('mic'));else if(m.thumb){var g=el('img');g.alt='Фото';g.src='data:image/jpeg;base64,'+m.thumb;d.appendChild(g)}else d.appendChild(icon('doc'));
+    if(m.kind==='voice')d.appendChild(icon('mic'));else if(m.thumb){var g=el('img');g.alt=T('Фото');g.src='data:image/jpeg;base64,'+m.thumb;d.appendChild(g)}else d.appendChild(icon('doc'));
     mid.appendChild(el('div','',(m.kind==='voice'?'Запись '+mmss(m.secs):m.kind==='photo'?'Фото':'Документ')+', '+x));
     if(m.kind==='voice'&&m.local){var a=el('audio');a.controls=true;a.src=m.local;a.preload='metadata';mid.appendChild(a)}
     d.appendChild(mid);d.appendChild(btn('Удалить','link',function(){removeFile(m)}));box.appendChild(d)})}
 
 function status(){var s=document.getElementById('st');if(!s)return;var n=up.length,p=pending(),any=Object.keys(ans).length||files.length;
-  if(prepping&&!n){s.className='';s.textContent='Готовлю фото…'}
-  else if(!n&&!p){s.className=any?'ok':'';s.textContent=any?'Всё сохранено ✓':'Ответы сохраняются сами'}
-  else if((p&&fails)||(n&&upFails)){s.className='bad';s.textContent=storage&&(dbh||!n)?'Нет связи. Всё лежит на этом телефоне и отправится само, когда связь появится.':'Нет связи. Пожалуйста, пока не закрывать страницу.'}
-  else if(n){s.className='';s.textContent='Отправляю, осталось: '+n+'. Можно отвечать дальше.'}
-  else{s.className='';s.textContent='Сохраняю…'}}
+  if(prepping&&!n){s.className='';s.textContent=T('Готовлю фото…')}
+  else if(!n&&!p){s.className=any?'ok':'';s.textContent=T(any?'Всё сохранено ✓':'Ответы сохраняются сами')}
+  else if((p&&fails)||(n&&upFails)){s.className='bad';s.textContent=T(storage&&(dbh||!n)?'Нет связи. Всё лежит на этом телефоне и отправится само, когда связь появится.':'Нет связи. Пожалуйста, пока не закрывать страницу.')}
+  else if(n){s.className='';s.textContent=T('Отправляю, осталось: '+n+'. Можно отвечать дальше.')}
+  else{s.className='';s.textContent=T('Сохраняю…')}}
 function stat(){var s=el('div');s.id='st';s.setAttribute('role','status');return s}
 
 // ---- progress ----
@@ -126,29 +133,30 @@ function minutes(ch){return Math.max(1,Math.round(ch.items.reduce(function(s,i){
 // ---- moving around: the phone's own Back button goes back one screen, not off the page ----
 function go(v,back){if(rec){rec.stop()}clearTimeout(avTimer);view=v;if(!back)try{history.pushState({v:v},'')}catch(e){}render()}
 window.addEventListener('popstate',function(e){if(data&&e.state&&e.state.v)go(e.state.v,true)});
-function render(){var v=view;if(v.p==='q')question();else if(v.p==='end')finished(v.c);else if(v.p==='any')any();else if(v.p==='later')later();else if(v.p==='review')review();else home()}
+function render(){var v=view;if(v.p==='q')question();else if(v.p==='end')finished(v.c);else if(v.p==='any')any();else if(v.p==='later')later();else if(v.p==='review')review();else if(v.p==='mine')mine();else home()}
 function show(nodes){send();main.textContent='';nodes.forEach(function(n){if(n)main.appendChild(n)});drawFiles();status();nav();window.scrollTo(0,0)}
 function openCh(c){var i=firstOpen(c);go({p:'q',c:c,i:i<0?0:i})}
 function step(d){var a=data.chapters[view.c].items;if(d>0)go(view.i+1<a.length?{p:'q',c:view.c,i:view.i+1}:{p:'end',c:view.c});else go(view.i>0?{p:'q',c:view.c,i:view.i-1}:{p:'home'})}
 function auto(){clearTimeout(avTimer);var c=view.c,i=view.i;avTimer=setTimeout(function(){if(view.p==='q'&&view.c===c&&view.i===i&&!rec)step(1)},750)}
-function nav(){var b=document.getElementById('nx');if(!b||view.p!=='q')return;var d=done(data.chapters[view.c].items[view.i]);b.className=d?'done':'quiet';b.lastChild.textContent=d?'Дальше':'Пропустить'}
+function nav(){var b=document.getElementById('nx');if(!b||view.p!=='q')return;var d=done(data.chapters[view.c].items[view.i]);b.className=d?'done':'quiet';b.lastChild.textContent=T(d?'Дальше':'Пропустить')}
 
 function chBtn(ch,c){var d=doneIn(c),t=ch.items.length,all=d===t,b=el('button','ch'+(all?' on':' quiet')),x=el('div');b.type='button';b.onclick=function(){openCh(c)};
   b.appendChild(icon(all?'ok':ch.items[0].t==='doc'?'doc':ch.items[0].t==='people'?'people':ch.main?'star':'pen'));x.appendChild(el('b','',ch.t));
-  x.appendChild(el('span','',all?'Готово':d?'Отвечено '+d+' из '+t:plural(t,'вопрос','вопроса','вопросов')+', около '+plural(minutes(ch),'минуты','минут','минут')));if(data.test)x.appendChild(el('div','en',ch.en));b.appendChild(x);return b}
+  x.appendChild(el('span','',all?(EN?'Done. Tap to read or change':'Готово'):d?'Отвечено '+d+' из '+t:plural(t,'вопрос','вопроса','вопросов')+', около '+plural(minutes(ch),'минуты','минут','минут')));if(data.test&&!EN)x.appendChild(el('div','en',ch.en));b.appendChild(x);return b}
 function home(){var n=[],started=Object.keys(ans).length||files.length,nx=next(0),first=data.chapters[0].items.filter(function(i){return i.img})[0],lt=laterItems().length;
   if(first){var h=el('div','ph hero');pic(first.img,h,false);n.push(h)}
-  n.push(el('h1','',data.kit==='dad'?'Вопросы для папы':'Вопросы для мамы'));
+  n.push(el('h1','',EN?'Your family questions':data.kit==='dad'?'Вопросы для папы':'Вопросы для мамы'));
   n.push(el('p','',started?(nx<0?'Все ответы на месте.':'Все ответы на месте. Можно продолжать.'):'Чтобы дети и внуки знали историю нашей семьи.'));
   if(!started){var u=el('ul','tips');[['mic','Отвечать можно голосом. Печатать не нужно.'],['pen','Или писать, по-русски или по-английски, как удобнее.'],['save','Всё сохраняется само. Можно закрыть и потом открыть ту же ссылку.']].forEach(function(t){var l=el('li');l.appendChild(icon(t[0]));l.appendChild(el('span','',t[1]));u.appendChild(l)});n.push(u)}
   if(nx>=0)n.push(btn(started?'Продолжить':'Начать','go c big',function(){openCh(nx)}));else n.push(el('p','big','Все вопросы пройдены. Огромное спасибо!'));
   n.push(btn('Прислать фото или документ','',function(){go({p:'any'})},'cam'));
   if(lt)n.push(btn('Сфотографировать позже: '+lt,'',function(){go({p:'later'})},'clock'));
-  if(data.test)n.push(btn('Read every question in English','link',function(){go({p:'review'})}));
+  if(EN&&started)n.push(btn('See or change my answers','',function(){go({p:'mine'})},'pen'));
+  if(data.test&&!EN)n.push(btn('Read every question in English','link',function(){go({p:'review'})}));
   n.push(stat());n.push(el('h3','','Главное'));data.chapters.forEach(function(ch,c){if(ch.main)n.push(chBtn(ch,c))});
   n.push(el('h3','','Когда будет время'));data.chapters.forEach(function(ch,c){if(!ch.main)n.push(chBtn(ch,c))});show(n)}
 function finished(c){var ch=data.chapters[c],left=ch.items.length-doneIn(c),nx=next(c+1),n=[],m=icon('ok');m.setAttribute('class','mark');n.push(m);
-  var big=ch.main&&mainDone();n.push(el('h1','',data.kit==='dad'?'Спасибо, папа!':'Спасибо, мама!'));
+  var big=ch.main&&mainDone();n.push(el('h1','',EN?'Thank you':data.kit==='dad'?'Спасибо, папа!':'Спасибо, мама!'));
   n.push(el('p','',big?'Главное готово. Остальные вопросы по желанию, в любой день.':'Раздел «'+ch.t+'» пройден.'));
   if(left)n.push(btn('Вернуться к пропущенным: '+left,'c',function(){openCh(c)}));
   if(nx>=0&&nx!==c)n.push(btn('Дальше: '+data.chapters[nx].t,'go c',function(){openCh(nx)}));
@@ -166,14 +174,14 @@ function question(){var ch=data.chapters[view.c],it=ch.items[view.i],n=[],top=el
   var bar=el('div','bar'),f=el('i');f.style.width=Math.round(100*(view.i+1)/ch.items.length)+'%';bar.appendChild(f);n.push(bar);
   if(it.t==='doc')n.push(el('p','s','Есть ли дома?'));else n.push(el('p','s',ch.t));
   n.push(el('h2','',it.ru));n.push(en(it.en));if(it.h)n.push(el('p','s',it.h));n.push(en(it.he));
-  if(it.img){var b=el('div','ph'),z=btn('Увеличить фото','link hide',function(){var g=b.classList.toggle('big');z.lastChild.textContent=g?'Уменьшить фото':'Увеличить фото'});pic(it.img,b,true);n.push(b);n.push(z)}
-  if(it.lines){var u=el('ul','lines');it.lines.forEach(function(l){var li=el('li','',l[0]);if(data.test)li.appendChild(el('div','en',l[1]));u.appendChild(li)});n.push(u)}
+  if(it.img){var b=el('div','ph'),z=btn('Увеличить фото','link hide',function(){var g=b.classList.toggle('big');z.lastChild.textContent=T(g?'Уменьшить фото':'Увеличить фото')});pic(it.img,b,true);n.push(b);n.push(z)}
+  if(it.lines){var u=el('ul','lines');it.lines.forEach(function(l){var li=el('li','',l[0]);if(data.test&&!EN)li.appendChild(el('div','en',l[1]));u.appendChild(li)});n.push(u)}
   ({q:free,fact:fact,choice:choice,pick:pick,people:people,doc:doc})[it.t](it,n);
   n.push(stat());var nv=el('div','nav'),nb=btn('Пропустить','quiet',function(){step(1)});nb.id='nx';nv.appendChild(btn('Назад','quiet',function(){step(-1)}));nv.appendChild(nb);n.push(nv);show(n);
   if(nt&&nt.img)getPic(nt.img)}
 function list(it){var d=el('div');d.id='fl';d.setAttribute('data-q',it.id);return d}
 
-function area(id,field,small,label,base){var a=ans[id]||{},t=el('textarea',small?'r':'');t.id='f_'+id+'_'+field;t.maxLength=8000;t.rows=small?1:3;t.value=a[field]||'';t.setAttribute('aria-label',label);t.setAttribute('autocapitalize','sentences');
+function area(id,field,small,label,base){var a=ans[id]||{},t=el('textarea',small?'r':'');t.id='f_'+id+'_'+field;t.maxLength=8000;t.rows=small?1:3;t.value=a[field]||'';t.setAttribute('aria-label',T(label));t.setAttribute('autocapitalize','sentences');
   function fit(){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+4,small?62:118)+'px'}
   t.oninput=function(){fit();var v={},o=ans[id]||{};for(var k in o)v[k]=o[k];if(base)for(k in base)v[k]=base[k];else if(v.status==='unk')delete v.status;if(t.value.trim())v[field]=t.value;else delete v[field];put(id,v);if(t.after)t.after()};
   t.onblur=send;setTimeout(fit,0);return t}
@@ -182,7 +190,7 @@ function voiced(it){return filesOf(it.id).some(function(f){return f.kind==='voic
 function say(it,box,field,label,cls,base,after){box.textContent='';var host=el('div'),t=null,m=voiced(it);
   host.appendChild(btn(m?'Записать ещё':label||'Ответить голосом',m?'quiet':cls||'go',function(){startRec(it,host,function(){say(it,box,field,label,cls,base,after)},function(){if(t)return;write(true)})},'mic'));box.appendChild(host);
   var wbox=el('div','hide');box.appendChild(wbox);
-  function write(focus){opened[it.id]=1;wbox.textContent='';t=area(it.id,field,false,it.ru||'Рассказ',base);t.after=after;t.placeholder='По-русски или по-английски';wbox.appendChild(t);if(focus)t.focus()}
+  function write(focus){opened[it.id]=1;wbox.textContent='';t=area(it.id,field,false,it.ru||'Рассказ',base);t.after=after;t.placeholder=T('По-русски или по-английски');wbox.appendChild(t);if(focus)t.focus()}
   if((ans[it.id]||{})[field]||opened[it.id])write(false);else wbox.appendChild(btn('Написать',cls==='quiet'?'quiet':'',function(){write(true)},'pen'))}
 function unk(it,text,set){var b=btn(text||'Не знаю','hide quiet',function(){var on=(ans[it.id]||{}).status==='unk';put(it.id,set?set(!on):merge(it.id,{status:on?null:'unk'}),true);b.draw();if(!on)auto()});
   b.draw=function(){b.className='hide '+((ans[it.id]||{}).status==='unk'?'on':'quiet')};b.draw();return b}
@@ -197,18 +205,18 @@ function fact(it,n){var id=it.id,ok,fx,u,b=el('div');
   n.push(ok);n.push(fx);n.push(list(it));n.push(b);n.push(u);draw()}
 function choice(it,n){var id=it.id,bs=[],b=el('div'),u,m;
   function draw(){var a=ans[id]||{};bs.forEach(function(x,i){x.className='hide '+(a.choice===i?'on':'')});u.draw()}
-  it.opts.forEach(function(o,i){var x=btn(o[0]+(data.test&&o[1]!==o[0]?'  ('+o[1]+')':''),'',function(){var on=(ans[id]||{}).choice===i;put(id,merge(id,on?{choice:null,choice_text:null}:{choice:i,choice_text:o[1],status:null}),true);draw();if(!on)auto()});bs.push(x);n.push(x)});
+  it.opts.forEach(function(o,i){var x=btn(o[0]+(data.test&&!EN&&o[1]!==o[0]?'  ('+o[1]+')':''),'',function(){var on=(ans[id]||{}).choice===i;put(id,merge(id,on?{choice:null,choice_text:null}:{choice:i,choice_text:o[1],status:null}),true);draw();if(!on)auto()});bs.push(x);n.push(x)});
   u=unk(it,null,function(on){return merge(id,{status:on?'unk':null,choice:null,choice_text:null})});var o=u.onclick;u.onclick=function(){o();draw()};n.push(u);n.push(list(it));
   m=btn('Другой ответ или подробности','link hide',function(){m.remove();say(it,b,'other',null,'quiet',null,draw)});if((ans[id]||{}).other||opened[id]||filesOf(id).length)say(it,b,'other',null,'quiet',null,draw);else n.push(m);n.push(b);draw()}
 function pick(it,n){var id=it.id,bs=[],b=el('div'),u;n.push(el('p','s hide','Нажать на все знакомые.'));
   function draw(){var p=(ans[id]||{}).picks||[];bs.forEach(function(x,i){x.className='hide '+(p.indexOf(i)>=0?'on':'quiet')});u.draw()}
-  it.opts.forEach(function(o,i){var x=btn(o[0]+(data.test?'  ('+o[1]+')':''),'',function(){var p=((ans[id]||{}).picks||[]).slice(),k=p.indexOf(i);if(k>=0)p.splice(k,1);else p.push(i);p.sort(function(a,c){return a-c});
+  it.opts.forEach(function(o,i){var x=btn(o[0]+(data.test&&!EN?'  ('+o[1]+')':''),'',function(){var p=((ans[id]||{}).picks||[]).slice(),k=p.indexOf(i);if(k>=0)p.splice(k,1);else p.push(i);p.sort(function(a,c){return a-c});
     put(id,merge(id,{picks:p.length?p:null,answer:p.length?'Knows: '+p.map(function(j){return it.opts[j][1]}).join('; '):null,status:null}),true);draw()});bs.push(x);n.push(x)});
   u=unk(it,'Никого не знаю',function(on){return merge(id,{status:on?'unk':null,picks:null,answer:null})});var o=u.onclick;u.onclick=function(){o();draw()};n.push(u);n.push(list(it));say(it,b,'other','Рассказать подробнее','quiet',null,draw);n.push(b);draw()}
 function people(it,n){var b=el('div'),w=el('div','hide'),u=unk(it,it.img?'Никого не знаю':'Не знаю'),host=el('div'),crops=it.crop;
   function top(){host.textContent='';host.appendChild(btn(voiced(it)?'Записать ещё':it.img?'Рассказать голосом':'Ответить голосом',voiced(it)?'quiet':'go',function(){startRec(it,host,top,rows)},'mic'))}
-  function rows(){opened[it.id]=1;w.textContent='';it.rows.forEach(function(r){var m=/^№ (\d+)$/.exec(r[1]),pc=m&&crops,d=el('div','row'+(pc?'':' n')),x=el('div'),t=area(r[0],'answer',true,r[1]),l=el('label','',m?r[1]+', кто это?':r[1]);l.htmlFor=t.id;if(data.test&&!m)l.appendChild(el('div','en',r[2]));
-      if(pc){var g=el('img');g.alt=r[1];g.setAttribute('data-crop',it.img+'#'+m[1]);d.appendChild(g)}x.appendChild(l);x.appendChild(t);d.appendChild(x);w.appendChild(d)});if(crops)fill(it.img)}
+  function rows(){opened[it.id]=1;w.textContent='';it.rows.forEach(function(r){var m=/^№ (\d+)$/.exec(r[1]),pc=m&&crops,d=el('div','row'+(pc?'':' n')),x=el('div'),t=area(r[0],'answer',true,r[1]),l=el('label','',m?r[1]+', кто это?':r[1]);l.htmlFor=t.id;if(data.test&&!m&&!EN)l.appendChild(el('div','en',r[2]));
+      if(pc){var g=el('img');g.alt=T(r[1]);g.setAttribute('data-crop',it.img+'#'+m[1]);d.appendChild(g)}x.appendChild(l);x.appendChild(t);d.appendChild(x);w.appendChild(d)});if(crops)fill(it.img)}
   top();b.appendChild(host);n.push(b);if(it.img&&crops)b.insertBefore(el('p','s hide','Например: «Номер один, это…»'),host);n.push(list(it));
   if(it.rows.some(function(r){return full(ans[r[0]])})||opened[it.id])rows();else w.appendChild(btn(it.img?'Написать имена':'Написать','',function(){rows();var t=w.querySelector('textarea');if(t)t.focus()},'pen'));n.push(w);n.push(u);if(!it.img)n.push(more(it))}
 function doc(it,n){var id=it.id,l,no,b=el('div');n.push(list(it));shots(it,n);
@@ -219,11 +227,11 @@ function doc(it,n){var id=it.id,l,no,b=el('div');n.push(list(it));shots(it,n);
 
 // ---- photos and documents from the phone ----
 function shots(it,n){n.push(pick1('Сфотографировать','go hide',it,false));n.push(pick1('Выбрать из телефона','hide',it,true))}
-function pick1(text,cls,it,lib){var l=el('label','file '+cls),i=el('input');i.type='file';i.accept=lib?'image/*,application/pdf':'image/*';if(lib)i.multiple=true;else i.setAttribute('capture','environment');i.setAttribute('aria-label',text);
+function pick1(text,cls,it,lib){var l=el('label','file '+cls),i=el('input');i.type='file';i.accept=lib?'image/*,application/pdf':'image/*';if(lib)i.multiple=true;else i.setAttribute('capture','environment');i.setAttribute('aria-label',T(text));
   l.appendChild(icon(lib?'pic':'cam'));var s=el('span','',text);l.appendChild(s);l.appendChild(i);
-  i.onchange=function(){var fs=[].slice.call(i.files||[]),bad=0;if(!fs.length)return;s.textContent='Готовлю фото…';prepping++;status();
+  i.onchange=function(){var fs=[].slice.call(i.files||[]),bad=0;if(!fs.length)return;s.textContent=T('Готовлю фото…');prepping++;status();
     fs.reduce(function(p,f){return p.then(function(){return prep(f)}).then(function(r){addFile({fid:fid(),qid:it.id,kind:r.kind,type:r.blob.type,secs:0,thumb:r.thumb},r.blob);drawFiles();nav()}).catch(function(){bad++})},Promise.resolve())
-    .then(function(){prepping--;i.value='';s.textContent=lib?text:'Сделать ещё фото';if(bad)window.alert('Этот файл не подошёл. Можно прислать фото или PDF.');else if(it.t==='doc'){var a=ans[it.id]||{};if(!a.found)put(it.id,merge(it.id,{found:true,status:null}),true)}drawFiles();status();nav()})};return l}
+    .then(function(){prepping--;i.value='';s.textContent=T(lib?text:'Сделать ещё фото');if(bad)window.alert(T('Этот файл не подошёл. Можно прислать фото или PDF.'));else if(it.t==='doc'){var a=ans[it.id]||{};if(!a.found)put(it.id,merge(it.id,{found:true,status:null}),true)}drawFiles();status();nav()})};return l}
 function prep(f){return new Promise(function(ok,no){
   if(f.type==='application/pdf')return f.size<2e7?ok({kind:'document',blob:f,thumb:''}):no();
   if(f.type.indexOf('image/')&&f.type)return no();
@@ -250,7 +258,7 @@ function startRec(it,host,redraw,fallback){if(rec)return;clearTimeout(avTimer);
     r.ondataavailable=function(e){if(e.data&&e.data.size){chunks.push(e.data);if(!over){var b=new Blob(chunks,{type:type()});m.type=type();m.secs=Math.round(secs());buf(b).then(function(x){if(!over)dbDo('readwrite',function(s){return s.put(row(m,x))})}).catch(function(){})}}};
     r.onstop=function(){if(over)return;over=true;clearInterval(tick);cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}try{lock&&lock.release()}catch(e){}stream.getTracks().forEach(function(t){t.stop()});document.body.classList.remove('recording');rec=null;
       var b=new Blob(chunks,{type:type()});m.type=type();m.secs=m.end||Math.round(secs());delete m.end;
-      if(b.size<1500||m.secs<1){dbDo('readwrite',function(s){return s.delete(m.fid)});if(document.contains(host)){redraw();window.alert('Запись не получилась. Можно попробовать ещё раз.')}return}
+      if(b.size<1500||m.secs<1){dbDo('readwrite',function(s){return s.delete(m.fid)});if(document.contains(host)){redraw();window.alert(T('Запись не получилась. Можно попробовать ещё раз.'))}return}
       addFile(m,b);if((ans[it.id]||{}).status==='unk')put(it.id,merge(it.id,{status:null}),true);if(document.contains(host))redraw();drawFiles();status();nav()};
     rec={stop:function(){m.end=Math.max(1,Math.round(secs()));if(r.state!=='inactive')r.stop();else r.onstop()}};
     stream.getTracks().forEach(function(t){t.onended=function(){rec&&rec.stop()}});
@@ -261,8 +269,17 @@ function startRec(it,host,redraw,fallback){if(rec)return;clearTimeout(avTimer);
 
 // ---- the family's photos in the questions ----
 function getPic(k){if(!photos[k])photos[k]=api('getPhoto',[KEY,k],60000).catch(function(){return api('getPhoto',[KEY,k],60000)}).then(function(p){photos[k].v=p;return p},function(e){delete photos[k];throw e});return photos[k]}
-function pic(k,box,retry){box.textContent='Загружаю фото…';getPic(k).then(function(p){box.textContent='';box.classList.add('in');var g=el('img');g.alt='Семейная фотография';g.src='data:image/jpeg;base64,'+p.main;box.appendChild(g);fill(k)},function(){box.textContent='';if(retry)box.appendChild(btn('Фото не загрузилось. Попробовать ещё раз','c',function(){pic(k,box,true)}));else box.remove()})}
+function pic(k,box,retry){box.textContent=T('Загружаю фото…');getPic(k).then(function(p){box.textContent='';box.classList.add('in');var g=el('img');g.alt=T('Семейная фотография');g.src='data:image/jpeg;base64,'+p.main;box.appendChild(g);fill(k)},function(){box.textContent='';if(retry)box.appendChild(btn('Фото не загрузилось. Попробовать ещё раз','c',function(){pic(k,box,true)}));else box.remove()})}
 function fill(k){var p=photos[k]&&photos[k].v;if(!p)return;[].forEach.call(main.querySelectorAll('[data-crop]'),function(g){var a=g.getAttribute('data-crop').split('#');if(a[0]===k&&p.crops[a[1]])g.src='data:image/jpeg;base64,'+p.crops[a[1]]})}
+
+// ---- every question with its answer, to read back and change (English version) ----
+function brief(it){var o=[];ids(it).forEach(function(id,k){var a=ans[id];if(!a)return;var x=[];if(a.status==='ok')x.push('Correct');if(a.status==='unk')x.push('I don\'t know');if(a.status==='later')x.push('Will photograph later');if(a.status==='no')x.push('Don\'t have it');
+    if(a.choice_text)x.push(a.choice_text);['correction','answer','other'].forEach(function(f){if(a[f])x.push(a[f])});if(x.length)o.push((k?it.rows[k-1][1].replace('№','No.')+': ':'')+x.join('. '))});
+  var f=filesOf(it.id),v=f.filter(function(m){return m.kind==='voice'}).length,p=f.length-v;if(v)o.push(v+(v>1?' recordings':' recording'));if(p)o.push(p+(p>1?' photos or documents':' photo or document'));return o.join('\n')}
+function mine(){var n=[btn('Назад','link',function(){go({p:'home'})}),el('h1','','My answers'),el('p','s','Tap one to change it. Every earlier version is kept in your Sheet.')],any=brief(ANY);
+  data.chapters.forEach(function(ch,c){var h=false;ch.items.forEach(function(it,i){var t=brief(it);if(!t)return;if(!h){n.push(el('h3','',ch.t));h=true}n.push(card(it.ru,t,function(){go({p:'q',c:c,i:i})}))})});
+  if(any){n.push(el('h3','','Anything else'));n.push(card('Add anything',any,function(){go({p:'any'})}))}n.push(stat());show(n);
+  function card(q,t,f){var b=el('button','ch quiet mine'),x=el('div');b.type='button';b.onclick=f;x.appendChild(el('b','',q));x.appendChild(el('span','',t));b.appendChild(icon('pen'));b.appendChild(x);return b}}
 
 // ---- reading list (test links only) ----
 function review(){var n=[btn('Back','link',function(){go({p:'home'})}),el('h1','',data.kit==='dad'?'Dad: every question':'Mom: every question'),el('p','s','To change or drop one, send Claude its number.')];
@@ -272,13 +289,14 @@ function review(){var n=[btn('Back','link',function(){go({p:'home'})}),el('h1','
 
 // ---- open ----
 function start(k){if(!KEY){main.textContent='';main.appendChild(el('h1','','Ссылка неполная'));main.appendChild(el('p','','Нужно открыть ссылку из сообщения целиком.'));return}
-  Promise.all([api('openKit',[KEY],45000),dbDo('readonly',function(s){return s.getAll()})]).then(function(r){data=r[0];ans=data.answers;files=data.files.map(function(f){f.state='saved';return f});
+  Promise.all([api('openKit',[KEY],45000),dbDo('readonly',function(s){return s.getAll()})]).then(function(r){data=r[0];if(data.kit==='me')english();else EN=false;ans=data.answers;files=data.files.map(function(f){f.state='saved';return f});
     try{dirty=JSON.parse(localStorage.getItem(LS))||{}}catch(e){dirty={}}Object.keys(dirty).forEach(function(i){if(full(dirty[i]))ans[i]=dirty[i];else delete ans[i]});
     (r[1]||[]).forEach(function(x){if(x.key!==KEY)return;if(files.some(function(f){return f.fid===x.fid})){dbDo('readwrite',function(s){return s.delete(x.fid)});return}
       var b=new Blob([x.buf],{type:x.type}),m={fid:x.fid,key:KEY,qid:x.qid,kind:x.kind,type:x.type,secs:x.secs,thumb:x.thumb,state:'wait',local:URL.createObjectURL(b)};files.push(m);up.push({m:m,blob:b})});
     if(data.test){var rb=document.getElementById('ribbon');rb.className='test';rb.textContent='Test page. Answers here are practice only.'}
     view={p:'home'};try{history.replaceState({v:view},'')}catch(e){}home();pump()},
-  function(e){if(e&&e.server&&/unknown link/.test(e.message)){KEY='';return start(0)}if(k<2)return setTimeout(function(){start(k+1)},1500);main.textContent='';main.appendChild(el('h1','','Не получилось открыть'));main.appendChild(el('p','','Похоже, нет интернета. Всё, что уже сохранено, не пропало.'));main.appendChild(btn('Попробовать ещё раз','go c',function(){main.textContent='Открываю вопросы…';start(0)}))})}
+  function(e){if(e&&e.server&&/unknown link/.test(e.message)){KEY='';return start(0)}if(k<2)return setTimeout(function(){start(k+1)},1500);main.textContent='';main.appendChild(el('h1','','Не получилось открыть'));main.appendChild(el('p','','Похоже, нет интернета. Всё, что уже сохранено, не пропало.'));main.appendChild(btn('Попробовать ещё раз','go c',function(){main.textContent=T('Открываю вопросы…');start(0)}))})}
+if(EN){english();main.textContent='';main.appendChild(el('p','','Открываю вопросы…'))}
 start(0);
 })();
 </script></body></html>
